@@ -1,5 +1,7 @@
 # Simple books catalogue
 
+Live demo: https://dariia-books-catalogue.netlify.app
+
 A small catalogue that searches [Open Library](https://openlibrary.org/), shows the results as cards, and keeps a favorites list in the browser.
 
 ## How to run the app
