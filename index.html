@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html class="preload" lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Library</title>
+    <link rel="icon" href="assets/book.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Source+Sans+3:wght@300;400;500;600&display=optional">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Apply the saved theme before first paint. -->
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem('library-theme');
+          if (theme === 'dark' || theme === 'forest' || theme === 'light') {
+            document.documentElement.setAttribute('data-theme', theme);
+          }
+        } catch (error) {
+          /* Storage can be blocked; the default palette still works. */
+        }
+      })();
+    </script>
+    <!-- Hide the body until the initial state is rendered, without transitions. -->
+    <style>
+      html:not(.ready) body { visibility: hidden; }
+      html.preload *, html.preload *::before, html.preload *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    </style>
+    <noscript>
+      <style>html:not(.ready) body { visibility: visible; }</style>
+    </noscript>
+  </head>
+  <body>
+    <div class="page">
+      <div class="scroll-sentinel" aria-hidden="true"></div>
+      <header class="header">
+        <div class="brand">
+          <span class="brand-mark">
+            <img src="assets/book.svg" width="22" height="22" alt="">
+          </span>
+          <span>
+            <span class="brand-name">The Library</span>
+            <span class="brand-tag">Your personal reading list</span>
+          </span>
+        </div>
+        <!-- Theme menu for narrow screens. -->
+        <div class="theme-menu">
+          <button type="button" class="theme-menu-btn" id="theme-menu-btn"
+                  aria-haspopup="menu" aria-expanded="false" aria-controls="theme-switch"
+                  aria-label="Color theme: Light">
+            <svg class="theme-icon theme-icon-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"></path></svg>
+            <svg class="theme-icon theme-icon-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg>
+            <svg class="theme-icon theme-icon-forest" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-14 14z"></path><path d="M5 19c3-4 6-7 10-9"></path></svg>
+          </button>
+          <div class="theme-switch" role="group" id="theme-switch" aria-label="Color theme">
+            <button type="button" data-theme-choice="light">Light</button>
+            <button type="button" data-theme-choice="dark">Dark</button>
+            <button type="button" data-theme-choice="forest">Forest</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Centred until the first results (body.has-query). -->
+      <div class="intro">
+      <section class="hero">
+        <h1>Discover Your Next Great Read</h1>
+        <p>Search millions of books, build your personal library, and never lose track of what to read next.</p>
+      </section>
+
+      <!-- Keeps the form's space while it is docked in the header. -->
+      <div class="search-slot">
+      <form id="search-form" class="search-bar" role="search">
+        <label class="visually-hidden" for="search-input">Search for books</label>
+        <img class="search-icon" src="assets/search.svg" width="20" height="20" alt="">
+        <input
+          id="search-input"
+          type="search"
+          placeholder="Search for books by title or author..."
+          autocomplete="off"
+          enterkeyhint="search"
+          autofocus
+        >
+        <button type="submit" class="find-btn">Find</button>
+      </form>
+      </div>
+      <p id="intro-status" class="intro-status" aria-live="polite"></p>
+      </div>
+
+      <div class="layout">
+        <section class="catalog" aria-label="Search results">
+          <div class="filters is-hidden" aria-hidden="true">
+            <label for="author-filter">Author</label>
+            <select id="author-filter">
+              <option value="">All authors</option>
+            </select>
+          </div>
+          <p id="results-message" class="message" aria-live="polite"></p>
+          <div id="results-list" class="results-grid"></div>
+        </section>
+
+        <aside class="favorites-panel" aria-labelledby="favorites-title">
+          <div class="favorites-head">
+            <h2 id="favorites-title"><span class="dot" aria-hidden="true"></span>Favorites</h2>
+            <p id="favorites-count" hidden>0 books saved</p>
+          </div>
+          <div id="favorites-empty" class="favorites-empty">
+            <span class="favorites-empty-icon" aria-hidden="true"></span>
+            <p class="favorites-empty-title">No favorites yet</p>
+            <p class="favorites-empty-hint">Tap ♥ on any book to save it here</p>
+          </div>
+          <ul id="favorites-list" class="favorites-list"></ul>
+        </aside>
+      </div>
+
+      <footer class="footer">
+        <p>Powered by <a href="https://openlibrary.org/" target="_blank" rel="noreferrer">Open Library</a></p>
+      </footer>
+    </div>
+
+    <noscript>
+      <p class="noscript">This catalogue needs JavaScript to search Open Library.</p>
+    </noscript>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,1217 @@
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html[data-theme='dark'] {
+  --green: #3d9a6a;
+  --yellow: #e0b44a;
+  --red: #f07167;
+  --brown: #ece6dc;
+  --black: #f6f1ea;
+  --title: #f6f1ea;
+  --text: #b7aea4;
+  --border: #3a342c;
+  --background: #12100e;
+  --card: #1c1916;
+  --secondary: #26211c;
+  --shadow: #000000;
+  --favorite: #1e2a24;
+  --white: #1c1916;
+}
+
+html[data-theme='forest'] {
+  --green: #1b6b42;
+  --yellow: #c6a15b;
+  --red: #d4544a;
+  --brown: #1c2b22;
+  --black: #14211a;
+  --title: #14211a;
+  --text: #4d6556;
+  --border: #cfe0d4;
+  --background: #e5f0e7;
+  --card: #f7fbf7;
+  --secondary: #dce8df;
+  --shadow: #b7c9bc;
+  --favorite: #e5f4ea;
+  --white: #f7fbf7;
+}
+
+:root {
+  --on-accent: #ffffff;
+  --heart: #7c736a;
+  --heart-bg: #ffffff;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--title);
+  font-family: 'Source Sans 3', 'Segoe UI', sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+.page {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 28px 0 40px;
+  /* Full-height column so the footer can sit at the bottom in the start state. */
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.scroll-sentinel {
+  height: 1px;
+  margin-bottom: -1px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  /* Sticky header; stays in flow, so layout and hero centring are unchanged. */
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  margin: 0 -16px;
+  padding: 8px 16px;
+  /* Solid fallback for browsers without backdrop-filter. */
+  background: var(--background);
+  box-shadow: 0 1px 0 transparent, 0 6px 16px transparent;
+  transition: box-shadow 0.2s ease;
+}
+
+@supports ((backdrop-filter: blur(10px)) or (-webkit-backdrop-filter: blur(10px))) {
+  .header {
+    background: color-mix(in srgb, var(--background) 78%, transparent);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+}
+
+/* .is-scrolled is set by main.js once the page is scrolled. */
+.header.is-scrolled {
+  box-shadow: 0 1px 0 var(--border), 0 6px 16px color-mix(in srgb, var(--shadow) 30%, transparent);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  border-radius: 12px;
+  background: var(--green);
+}
+
+.brand-name,
+.brand-tag {
+  display: block;
+}
+
+.brand-name {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.brand-tag {
+  color: var(--text);
+  font-size: 13px;
+}
+
+.theme-switch {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--secondary);
+}
+
+.theme-switch button {
+  border: 0;
+  border-radius: 999px;
+  padding: 6px 12px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.theme-switch button.is-active {
+  background: var(--green);
+  color: var(--on-accent);
+}
+
+/* Active theme: a calm card-coloured pill with green text, thin border and a
+   light shadow. Only the Find button stays filled green (primary action).
+   Inactive text is slightly darker than --text to meet WCAG AA in Light. */
+.theme-switch button {
+  color: color-mix(in srgb, var(--text) 80%, var(--title));
+}
+
+.theme-switch button:hover:not(.is-active) {
+  color: var(--title);
+}
+
+.theme-switch button.is-active {
+  background: var(--card);
+  color: var(--green);
+  font-weight: 600;
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--green) 35%, var(--border)),
+    0 1px 3px color-mix(in srgb, var(--shadow) 45%, transparent);
+}
+
+.theme-switch button:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 1px;
+}
+
+.hero {
+  margin: 36px auto 22px;
+  text-align: center;
+}
+
+.hero h1 {
+  margin: 0 0 8px;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(32px, 4vw, 44px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.hero p {
+  max-width: 520px;
+  margin: 0 auto;
+  color: var(--text);
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 6px 6px 6px 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--shadow) 35%, transparent);
+}
+
+.search-bar:focus-within {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 22%, transparent);
+}
+
+.search-icon {
+  flex: 0 0 auto;
+}
+
+.search-bar input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  padding: 8px 0;
+  background: transparent;
+  color: var(--title);
+}
+
+.search-bar input:focus {
+  outline: none;
+}
+
+.search-bar input::placeholder {
+  color: var(--text);
+}
+
+.search-bar input::-webkit-search-cancel-button {
+  cursor: pointer;
+}
+
+.find-btn {
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 22px;
+  background: var(--green);
+  color: var(--on-accent);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.find-btn:hover {
+  filter: brightness(1.08);
+}
+
+/* Start state (no body.has-query): move the hero and search down to the centre.
+   transform does not affect layout and animates smoothly. */
+.intro {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body:not(.has-query) .intro {
+  transform: translateY(var(--intro-shift, 0px));
+}
+
+/* Results and favorites are hidden in the start state; absolute keeps them out of flow. */
+.layout {
+  transition: opacity 0.35s ease 0.2s, transform 0.35s ease 0.2s, visibility 0s linear 0.2s;
+}
+
+body:not(.has-query) .layout {
+  position: absolute;
+  left: 0;
+  right: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(16px);
+  /* Going back: hide results first, then the hero moves down. */
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
+}
+
+/* Search focus ring in the theme accent colour. */
+.search-bar {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-bar:focus-within {
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--green) 25%, transparent),
+    0 8px 24px color-mix(in srgb, var(--shadow) 35%, transparent);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 20px;
+  align-items: start;
+  margin-top: 28px;
+}
+
+.filters {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  margin-bottom: 14px;
+  color: var(--text);
+  font-size: 14px;
+  /* Fade in/out. visibility keeps the space reserved, so the layout does not jump. */
+  transition: opacity 0.25s ease, visibility 0s linear 0s;
+}
+
+.filters.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  /* Become invisible only after the fade-out ends. */
+  transition: opacity 0.25s ease, visibility 0s linear 0.25s;
+}
+
+.filters select {
+  max-width: 240px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 7px 12px;
+  background: var(--card);
+  color: var(--title);
+}
+
+
+.message {
+  margin: 12px 0 0;
+  padding: 56px 12px;
+  color: var(--text);
+  text-align: center;
+}
+
+.message.is-error {
+  color: var(--red);
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+  gap: 14px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--shadow) 45%, transparent);
+}
+
+.cover {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  background: var(--secondary);
+}
+
+.cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* While a cover loads: a soft shimmer in the theme colours. */
+.cover.is-loading,
+.fav-cover.is-loading {
+  background-color: var(--secondary);
+  background-image: linear-gradient(
+    100deg,
+    transparent 20%,
+    color-mix(in srgb, var(--card) 75%, transparent) 50%,
+    transparent 80%
+  );
+  background-size: 200% 100%;
+  background-repeat: no-repeat;
+  animation: cover-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes cover-shimmer {
+  from {
+    background-position: 150% 0;
+  }
+
+  to {
+    background-position: -50% 0;
+  }
+}
+
+/* Covers start invisible and fade in once loaded. */
+.cover img[data-cover],
+.fav-cover img[data-cover] {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.cover img[data-cover].is-loaded,
+.fav-cover img[data-cover].is-loaded {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cover.is-loading,
+  .fav-cover.is-loading {
+    animation: none;
+    background-image: none;
+  }
+
+  .cover img[data-cover],
+  .fav-cover img[data-cover] {
+    transition: none;
+  }
+
+  /* Reduced motion: switch states without animation. */
+  .intro,
+  .layout,
+  body:not(.has-query) .layout,
+  .filters,
+  .filters.is-hidden,
+  .search-bar,
+  .header {
+    transition: none;
+  }
+}
+
+.cover.is-placeholder,
+.fav-cover.is-placeholder {
+  display: grid;
+  place-items: center;
+}
+
+.placeholder-label {
+  color: var(--text);
+  font-size: 12px;
+  text-align: center;
+}
+
+.card-body {
+  padding: 10px 10px 12px;
+}
+
+.card-title,
+.card-author,
+.card-year,
+.fav-title,
+.fav-author,
+.fav-year {
+  margin: 0;
+}
+
+.card-title,
+.fav-title {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.card-title {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  min-height: 2.6em;
+}
+
+.card-author,
+.card-year,
+.fav-author,
+.fav-year {
+  color: var(--text);
+  font-size: 12px;
+}
+
+.card-author,
+.fav-author {
+  margin-top: 4px;
+}
+
+.heart-btn {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--heart-bg);
+  box-shadow: 0 2px 8px rgba(42, 38, 34, 0.16);
+  cursor: pointer;
+}
+
+.cover .heart-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+}
+
+.heart-svg {
+  width: 16px;
+  height: 16px;
+}
+
+.heart-svg path {
+  fill: none;
+  stroke: var(--heart);
+  stroke-width: 1.33;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.heart-btn.is-active .heart-svg path {
+  fill: var(--red);
+  stroke: var(--red);
+}
+
+/* Result card heart: hidden with opacity (not display) so it stays focusable.
+   Saved books (.is-active) always show their filled heart. */
+.cover .heart-btn:not(.is-active) {
+  opacity: 0;
+  transform: scale(0.85);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.card:hover .cover .heart-btn:not(.is-active),
+.card:focus-within .cover .heart-btn:not(.is-active) {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Touch devices have no hover: always show hearts. */
+@media (hover: none) {
+  .cover .heart-btn:not(.is-active) {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cover .heart-btn:not(.is-active) {
+    transform: none;
+    transition: none;
+  }
+}
+
+.favorites-panel {
+/* Sit level with the cards; the author filter lives above the grid only. */
+  margin-top: 52px;
+  position: sticky;
+  /* Below the sticky header. */
+  top: 76px;
+  padding: 16px 16px 8px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--shadow) 35%, transparent);
+}
+
+.favorites-head {
+  padding-bottom: 8px;
+}
+
+.favorites-head h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-family: 'Source Sans 3', 'Segoe UI', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.favorites-head p {
+  margin: 2px 0 0 16px;
+  color: var(--green);
+  font-size: 13px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+}
+
+.favorites-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-height: min(70vh, 640px);
+  overflow: auto;
+}
+
+.fav-item {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) 32px;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+}
+
+.fav-cover {
+  width: 36px;
+  height: 52px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--secondary);
+}
+
+.fav-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fav-title {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.favorites-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 24px 12px 28px;
+  text-align: center;
+}
+/* Our display: flex would override the browser's [hidden] rule. */
+
+.favorites-empty[hidden] {
+  display: none;
+}
+/* heart.svg used as a mask so the icon takes the muted theme colour --text. */
+
+.favorites-empty-icon {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 6px;
+  background: var(--text);
+  opacity: 0.6;
+  -webkit-mask: url('../assets/heart.svg') center / contain no-repeat;
+  mask: url('../assets/heart.svg') center / contain no-repeat;
+}
+
+.favorites-empty-title {
+  margin: 0;
+  color: var(--title);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.favorites-empty-hint {
+  margin: 0;
+  color: var(--text);
+  font-size: 13px;
+}
+
+/* Status line under the search field. min-height reserves one line so text does not shift the hero. */
+.intro-status {
+  min-height: 20px;
+  margin: 14px auto 0;
+  padding: 0 12px;
+  color: var(--text);
+  font-size: 14px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+/* Error: still muted, only slightly tinted towards --red. */
+.intro-status.is-error {
+  color: color-mix(in srgb, var(--red) 70%, var(--text));
+}
+
+.search-slot {
+  width: 100%;
+}
+
+/* Docked search in the sticky header. The SAME form node is moved, so value,
+   caret, focus, listeners and debounce keep working without syncing two inputs. */
+.search-docked .header .search-bar {
+  flex: 1 1 auto;
+  max-width: 420px;
+  margin: 0 16px;
+  padding: 3px 3px 3px 12px;
+  animation: dock-in 0.25s ease both;
+}
+
+.search-docked .header .search-bar input {
+  padding: 6px 0;
+  font-size: 14px;
+}
+
+.search-docked .header .find-btn {
+  padding: 7px 16px;
+  font-size: 14px;
+}
+
+@keyframes dock-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.footer {
+  /* auto pushes the footer to the bottom of the viewport in the start state. */
+  margin-top: auto;
+  padding-top: 28px;
+  color: var(--text);
+  font-size: 13px;
+  text-align: center;
+}
+
+.footer a {
+  color: var(--green);
+  text-decoration: none;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.noscript {
+  padding: 12px 16px;
+  text-align: center;
+}
+
+button:focus-visible,
+select:focus-visible,
+.footer a:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+@media (max-width: 800px) {
+  .header {
+    flex-wrap: wrap;
+  }
+
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .favorites-panel {
+    position: static;
+    margin-top: 0;
+  }
+
+  .filters {
+    justify-content: stretch;
+  }
+
+  .filters select {
+    flex: 1;
+    max-width: none;
+  }
+}
+
+@media (max-width: 560px) {
+  /* .page side margin is 10px here. */
+  .header {
+    margin: 0 -10px;
+    padding: 8px 10px;
+  }
+
+  .page {
+    width: min(1120px, calc(100% - 20px));
+    padding-top: 16px;
+  }
+
+  .search-bar {
+    flex-wrap: wrap;
+    border-radius: 18px;
+    padding: 8px;
+  }
+
+  .search-bar input {
+    flex: 1 1 calc(100% - 36px);
+  }
+
+  .find-btn {
+    width: 100%;
+  }
+
+  .theme-switch {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .theme-switch button {
+    flex: 1;
+  }
+
+  .results-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile: docked search takes the bar width; only the logo icon remains. */
+@media (max-width: 560px) {
+  .search-docked .header .brand > span:not(.brand-mark) {
+    display: none;
+  }
+
+  .search-docked .header .search-bar {
+    flex-wrap: nowrap;
+    margin: 0 0 0 10px;
+    max-width: none;
+    border-radius: 999px;
+    padding: 3px 3px 3px 12px;
+  }
+
+  .search-docked .header .search-bar input {
+    flex: 1 1 auto;
+  }
+
+  .search-docked .header .find-btn {
+    width: auto;
+  }
+}
+
+/* Reduced motion: the docked search just appears. */
+@media (prefers-reduced-motion: reduce) {
+  .search-docked .header .search-bar {
+    animation: none;
+  }
+}
+
+/* Theme menu */
+.theme-menu {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.theme-menu-btn {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .theme-menu-btn {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--card);
+    color: var(--green);
+    cursor: pointer;
+    box-shadow: 0 1px 3px color-mix(in srgb, var(--shadow) 35%, transparent);
+  }
+
+  .theme-menu-btn:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 2px;
+  }
+
+  .theme-menu-btn[aria-expanded='true'] {
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--green) 45%, var(--border));
+  }
+
+  .theme-icon {
+    display: none;
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .theme-menu-btn[data-theme='dark'] .theme-icon-dark,
+  .theme-menu-btn[data-theme='forest'] .theme-icon-forest,
+  .theme-menu-btn:not([data-theme='dark']):not([data-theme='forest']) .theme-icon-light {
+    display: block;
+  }
+
+  .theme-menu .theme-switch {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 40;
+    width: 160px;
+    flex-direction: column;
+    gap: 2px;
+    padding: 6px;
+    border-radius: 14px;
+    background: var(--card);
+    box-shadow: 0 12px 28px color-mix(in srgb, var(--shadow) 45%, transparent);
+  }
+
+  .theme-menu.is-open .theme-switch {
+    display: flex;
+    animation: theme-menu-in 0.16s ease both;
+  }
+
+  .theme-menu .theme-switch button {
+    flex: none;
+    width: 100%;
+    text-align: left;
+    padding: 8px 12px;
+    border-radius: 10px;
+  }
+
+  .header {
+    flex-wrap: nowrap;
+    gap: 10px;
+  }
+
+  .brand {
+    min-width: 0;
+  }
+}
+
+@keyframes theme-menu-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-menu.is-open .theme-switch {
+    animation: none;
+  }
+}
+
+
+/*
+  Narrow screens: the docked search must shrink so logo + search + theme button fit in one row.
+  min-width: 0 lets the form shrink below its content width; the brand keeps its size.
+*/
+@media (max-width: 640px) {
+  .search-docked .header .brand {
+    flex: 0 0 auto;
+  }
+
+  .search-docked .header .brand > span:not(.brand-mark) {
+    display: none;
+  }
+
+  .search-docked .header .search-bar {
+    flex: 1 1 0;
+    min-width: 0;
+    flex-wrap: nowrap;
+    margin: 0;
+    max-width: none;
+    border-radius: 999px;
+    padding: 3px 3px 3px 12px;
+  }
+
+  .search-docked .header .search-bar input {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .search-docked .header .find-btn {
+    width: auto;
+    flex: 0 0 auto;
+  }
+}
+/* Book card: a subtle lift and a softer, larger shadow on hover and keyboard focus (:focus-within).
+   The cover zooms very slightly inside the clipped .cover. */
+
+.card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Clip the slight cover zoom to the cover area. */
+.cover {
+  overflow: hidden;
+}
+
+.cover img {
+  transition: opacity 0.25s ease, transform 0.2s ease;
+}
+
+.card:focus-within {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 36px color-mix(in srgb, var(--shadow) 70%, transparent);
+}
+
+.card:focus-within .cover img {
+  transform: scale(1.03);
+}
+
+/* Hover only on devices with a real pointer (mouse/trackpad), not on touch. */
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 36px color-mix(in srgb, var(--shadow) 70%, transparent);
+  }
+
+  .card:hover .cover img {
+    transform: scale(1.03);
+  }
+}
+
+/* Reduced motion: no movement or zoom, only the shadow changes. */
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .cover img {
+    transition: box-shadow 0.2s ease, opacity 0.25s ease;
+  }
+
+  .card:focus-within,
+  .card:focus-within .cover img {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) and (hover: hover) {
+  .card:hover,
+  .card:hover .cover img {
+    transform: none;
+  }
+}
+/*
+  Same cover height and aligned captions in a row.
+  aspect-ratio: 2 / 3 gives .cover a height from its width, so all covers in a row match
+  whatever the image proportions are. The image fills the box (width/height 100%,
+  object-fit: cover) and is cropped from the centre top (object-position: center top).
+  The <img> width/height attributes are 180x270 (2:3), so space is reserved before load.
+  .card is a flex column, .card-body grows, and the author/year block is pushed to the
+  bottom with margin-top: auto, so authors and years line up across a row.
+*/
+.cover img {
+  position: absolute;
+  inset: 0;
+  object-position: center top;
+}
+
+.cover.is-placeholder,
+.fav-cover.is-placeholder {
+  display: block;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+
+.card-author {
+  margin-top: auto;
+  padding-top: 4px;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow-wrap: anywhere;
+}
+
+.card-title {
+  overflow-wrap: anywhere;
+}
+
+/* Placeholder palette: 6 muted tones per theme.
+   The tone index (data-tone) is computed by coverTone() in render.js. */
+:root {
+  --tone-0: #e3d3bd;
+  --tone-1: #cfdccb;
+  --tone-2: #d3dbe6;
+  --tone-3: #e6cfc9;
+  --tone-4: #ddd6ea;
+  --tone-5: #e8dfbf;
+  --tone-ink: #2b2622;
+}
+
+html[data-theme='dark'] {
+  --tone-0: #4a3d31;
+  --tone-1: #2f4438;
+  --tone-2: #313d4d;
+  --tone-3: #4a3434;
+  --tone-4: #3d3650;
+  --tone-5: #46402c;
+  --tone-ink: #f6f1ea;
+}
+
+html[data-theme='forest'] {
+  --tone-0: #d9dcc2;
+  --tone-1: #c6dcc9;
+  --tone-2: #cdddd8;
+  --tone-3: #e2d3c2;
+  --tone-4: #d6d8e4;
+  --tone-5: #e3dcbd;
+  --tone-ink: #14211a;
+}
+
+/* "No cover" placeholder: looks like a generated book cover. */
+.cover.is-placeholder,
+.fav-cover.is-placeholder {
+  --tone: var(--tone-0);
+  background-color: var(--tone);
+  background-image:
+    linear-gradient(90deg, color-mix(in srgb, var(--tone-ink) 14%, transparent) 0 7px, color-mix(in srgb, var(--tone-ink) 6%, transparent) 7px 9px, transparent 9px),
+    linear-gradient(160deg, color-mix(in srgb, #ffffff 18%, transparent), transparent 55%);
+}
+
+.cover[data-tone='1'],
+.fav-cover[data-tone='1'] { --tone: var(--tone-1); }
+.cover[data-tone='2'],
+.fav-cover[data-tone='2'] { --tone: var(--tone-2); }
+.cover[data-tone='3'],
+.fav-cover[data-tone='3'] { --tone: var(--tone-3); }
+.cover[data-tone='4'],
+.fav-cover[data-tone='4'] { --tone: var(--tone-4); }
+.cover[data-tone='5'],
+.fav-cover[data-tone='5'] { --tone: var(--tone-5); }
+
+.cover-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 12px 12px 18px;
+  color: var(--tone-ink);
+  text-align: center;
+}
+
+.cover-placeholder-icon {
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  background: currentColor;
+  opacity: 0.8;
+  -webkit-mask: url('../assets/book.svg') center / contain no-repeat;
+  mask: url('../assets/book.svg') center / contain no-repeat;
+}
+
+.cover-placeholder-title {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.cover-placeholder .placeholder-label {
+  color: var(--tone-ink);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.fav-cover {
+  position: relative;
+}
+
+.fav-cover .cover-placeholder {
+  gap: 0;
+  padding: 0 2px 0 5px;
+}
+
+.fav-cover .cover-placeholder-title,
+.fav-cover .placeholder-label {
+  display: none;
+}
+
+.fav-cover .cover-placeholder-icon {
+  width: 16px;
+  height: 16px;
+}
